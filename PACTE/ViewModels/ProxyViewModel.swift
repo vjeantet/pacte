@@ -1,4 +1,5 @@
 import Foundation
+import ServiceManagement
 import SwiftUI
 
 class ProxyViewModel: ObservableObject {
@@ -45,6 +46,19 @@ class ProxyViewModel: ObservableObject {
         } catch {
             errorMessage = error.localizedDescription
             isRunning = false
+        }
+    }
+
+    func updateLoginItem() {
+        configManager.save(config)
+        do {
+            if config.autostart {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("Failed to update login item: %@", error.localizedDescription)
         }
     }
 

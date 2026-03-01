@@ -30,6 +30,9 @@ struct PACTEApp: App {
             ContentView(viewModel: viewModel)
                 .onAppear {
                     appDelegate.viewModel = viewModel
+                    if viewModel.config.autostart {
+                        viewModel.startProxy()
+                    }
                 }
         }
         .windowResizability(.contentSize)

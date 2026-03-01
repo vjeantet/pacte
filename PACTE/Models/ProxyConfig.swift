@@ -30,4 +30,5 @@ struct ProxyConfig: Codable, Equatable {
     var directPort: Int = 8080
     var listenAddresses: [String] = ["localhost"]
     var auth: AuthConfig = AuthConfig()
+    var autostart: Bool = false
 }

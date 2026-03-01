@@ -5,6 +5,12 @@ struct GeneralTab: View {
     @ObservedObject var viewModel: ProxyViewModel
 
     private let labelWidth: CGFloat = 100
+    private let plainNumber: NumberFormatter = {
+        let f = NumberFormatter()
+        f.numberStyle = .none
+        f.usesGroupingSeparator = false
+        return f
+    }()
 
     var body: some View {
         ScrollView {
@@ -20,7 +26,7 @@ struct GeneralTab: View {
                     Spacer()
 
                     Text("Port:")
-                    TextField("Port", value: $viewModel.config.port, format: .number)
+                    TextField("Port", value: $viewModel.config.port, formatter: plainNumber)
                         .textFieldStyle(.roundedBorder)
                         .frame(width: 54)
                         .disabled(viewModel.isRunning)
@@ -85,7 +91,7 @@ struct GeneralTab: View {
                                 .textFieldStyle(.roundedBorder)
                                 .disabled(viewModel.isRunning)
                             Text("Port:")
-                            TextField("8080", value: $viewModel.config.directPort, format: .number)
+                            TextField("8080", value: $viewModel.config.directPort, formatter: plainNumber)
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 80)
                                 .disabled(viewModel.isRunning)
@@ -120,7 +126,7 @@ struct GeneralTab: View {
                                 TextField(
                                     "30",
                                     value: $viewModel.config.auth.kerberosWait,
-                                    format: .number
+                                    formatter: plainNumber
                                 )
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 80)
@@ -165,9 +171,18 @@ struct GeneralTab: View {
                     .padding(.vertical, 4)
                 }
 
+            HStack {
+                Text("Autostart:")
+                    .frame(width: labelWidth, alignment: .trailing)
+                Toggle("Start proxy service at login", isOn: $viewModel.config.autostart)
+                    .toggleStyle(.checkbox)
+                    .onChange(of: viewModel.config.autostart) { _ in
+                        viewModel.updateLoginItem()
+                    }
+                Spacer()
+            }
+
             Spacer()
-
-
 
             if let error = viewModel.errorMessage {
                 Text(error)
