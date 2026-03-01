@@ -3,3 +3,4 @@ build/
 UserInterfaceState.xcuserstate
 xcuserdata/
 .claude/
+proxy.pac
