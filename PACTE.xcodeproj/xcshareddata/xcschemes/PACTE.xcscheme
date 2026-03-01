@@ -49,6 +49,13 @@
             ReferencedContainer = "container:PACTE.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <EnvironmentVariables>
+         <EnvironmentVariable
+            key = "ALPACA_SRC_DIR"
+            value = "/Users/vjeantet/workspace/github.com/vjeantet/alpaca"
+            isEnabled = "YES">
+         </EnvironmentVariable>
+      </EnvironmentVariables>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

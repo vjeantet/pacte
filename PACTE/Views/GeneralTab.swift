@@ -207,3 +207,8 @@ struct GeneralTab: View {
         }
     }
 }
+
+#Preview {
+    GeneralTab(viewModel: ProxyViewModel())
+        .frame(width: 600, height: 400)
+}

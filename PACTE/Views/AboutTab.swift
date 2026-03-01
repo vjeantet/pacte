@@ -34,37 +34,7 @@ struct AboutTab: View {
                         name: "Alpaca",
                         description: "Local HTTP proxy with PAC, NTLM and Kerberos support",
                         license: "Apache 2.0",
-                        url: "https://github.com/samuong/alpaca"
-                    )
-                    ComponentRow(
-                        name: "otto",
-                        description: "JavaScript VM for PAC file execution",
-                        license: "MIT",
-                        url: "https://github.com/robertkrimen/otto"
-                    )
-                    ComponentRow(
-                        name: "go-ntlmssp",
-                        description: "NTLM/Negotiate authentication",
-                        license: "MIT",
-                        url: "https://github.com/samuong/go-ntlmssp"
-                    )
-                    ComponentRow(
-                        name: "go-keychain",
-                        description: "macOS Keychain access",
-                        license: "BSD 3-Clause",
-                        url: "https://github.com/keybase/go-keychain"
-                    )
-                    ComponentRow(
-                        name: "go-keyring",
-                        description: "Cross-platform keyring access",
-                        license: "MIT",
-                        url: "https://github.com/zalando/go-keyring"
-                    )
-                    ComponentRow(
-                        name: "glob",
-                        description: "Glob pattern matching",
-                        license: "MIT",
-                        url: "https://github.com/gobwas/glob"
+                        url: "https://github.com/vjeantet/alpaca"
                     )
                 }
 
@@ -81,6 +51,11 @@ struct AboutTab: View {
     private var appVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }
+}
+
+#Preview {
+    AboutTab()
+        .frame(width: 600, height: 400)
 }
 
 private struct ComponentRow: View {

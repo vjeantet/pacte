@@ -57,3 +57,22 @@ struct LoggingTab: View {
         }
     }
 }
+
+#Preview("Empty") {
+    LoggingTab(viewModel: ProxyViewModel())
+        .frame(width: 800, height: 400)
+}
+
+#Preview("With entries") {
+    LoggingTab(viewModel: {
+        let vm = ProxyViewModel()
+        vm.logEntries = [
+            LogEntry(id: 1, timestamp: "2026-03-01T10:00:00Z", status: 200, method: "GET", url: "https://example.com/api/data", parentProxy: "proxy.corp:8080"),
+            LogEntry(id: 2, timestamp: "2026-03-01T10:00:01Z", status: 302, method: "GET", url: "https://example.com/redirect", parentProxy: "proxy.corp:8080"),
+            LogEntry(id: 3, timestamp: "2026-03-01T10:00:02Z", status: 404, method: "POST", url: "https://example.com/missing", parentProxy: ""),
+            LogEntry(id: 4, timestamp: "2026-03-01T10:00:03Z", status: 500, method: "PUT", url: "https://example.com/error", parentProxy: "proxy.corp:8080"),
+        ]
+        return vm
+    }())
+    .frame(width: 800, height: 400)
+}

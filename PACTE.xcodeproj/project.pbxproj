@@ -184,7 +184,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
-			shellScript = "#!/bin/bash\nset -e\nOUTPUT=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/Contents/Resources/alpaca\"\n\nif [ -n \"$ALPACA_SRC_DIR\" ]; then\n    export PATH=\"/opt/homebrew/bin:/usr/local/go/bin:/usr/local/bin:$PATH\"\n    cd \"$ALPACA_SRC_DIR\" && CGO_ENABLED=1 go build -v -o \"$OUTPUT\" .\nelif [ -n \"$ALPACA_BINARY\" ]; then\n    cp \"$ALPACA_BINARY\" \"$OUTPUT\"\nelse\n    echo \"error: Set ALPACA_SRC_DIR (path to Go repo) or ALPACA_BINARY (path to pre-built binary)\"\n    exit 1\nfi\n";
+			shellScript = "#!/bin/bash\nset -e\nOUTPUT=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/Contents/Resources/alpaca\"\n\n# Auto-detect alpaca source directory if not set\nif [ -z \"$ALPACA_SRC_DIR\" ] && [ -z \"$ALPACA_BINARY\" ]; then\n    DEFAULT_SRC=\"${PROJECT_DIR}/../alpaca\"\n    if [ -f \"$DEFAULT_SRC/main.go\" ]; then\n        ALPACA_SRC_DIR=\"$DEFAULT_SRC\"\n    fi\nfi\n\nif [ -n \"$ALPACA_SRC_DIR\" ]; then\n    export PATH=\"/opt/homebrew/bin:/usr/local/go/bin:/usr/local/bin:$PATH\"\n    cd \"$ALPACA_SRC_DIR\" && CGO_ENABLED=1 go build -v -o \"$OUTPUT\" .\nelif [ -n \"$ALPACA_BINARY\" ]; then\n    cp \"$ALPACA_BINARY\" \"$OUTPUT\"\nelse\n    echo \"error: Set ALPACA_SRC_DIR (path to Go repo) or ALPACA_BINARY (path to pre-built binary)\"\n    exit 1\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
