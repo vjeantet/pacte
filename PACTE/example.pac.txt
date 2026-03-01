@@ -1,0 +1,28 @@
+// Example PAC (Proxy Auto-Configuration) file
+//
+// This file tells applications which proxy to use for each URL.
+// Save it with a .pac extension and select it in the "File" option.
+//
+// Documentation: https://developer.mozilla.org/en-US/docs/Web/HTTP/Proxy_servers_and_tunneling/Proxy_Auto-Configuration_PAC_file
+
+function FindProxyForURL(url, host) {
+
+    // Direct connection for localhost and local network
+    if (isPlainHostName(host) ||
+        shExpMatch(host, "*.local") ||
+        isInNet(host, "127.0.0.0", "255.0.0.0") ||
+        isInNet(host, "10.0.0.0", "255.0.0.0") ||
+        isInNet(host, "172.16.0.0", "255.240.0.0") ||
+        isInNet(host, "192.168.0.0", "255.255.0.0")) {
+        return "DIRECT";
+    }
+
+    // Use a specific proxy for certain domains
+    if (shExpMatch(host, "*.example.com") ||
+        shExpMatch(host, "*.internal.corp")) {
+        return "PROXY proxy.example.com:8080";
+    }
+
+    // Default: use the corporate proxy
+    return "PROXY proxy.example.com:8080";
+}
