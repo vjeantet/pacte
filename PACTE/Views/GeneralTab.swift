@@ -8,16 +8,31 @@ struct GeneralTab: View {
 
     var body: some View {
         ScrollView {
+            
             VStack(spacing: 16) {
-            // Port
-            HStack {
-                Text("Alpaca will use local port:")
-                TextField("Port", value: $viewModel.config.port, format: .number)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(width: 80)
-                    .disabled(viewModel.isRunning)
-            }
-            .padding(.top, 8)
+                HStack {
+                    Circle()
+                        .fill(viewModel.isRunning ? .green : .red)
+                        .frame(width: 8, height: 8)
+                    Text(viewModel.isRunning ? "Running" : "Not Running")
+                        .foregroundColor(.secondary)
+
+                    Spacer()
+
+                    Text("Port:")
+                    TextField("Port", value: $viewModel.config.port, format: .number)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(width: 54)
+                        .disabled(viewModel.isRunning)
+
+                    Button(viewModel.isRunning ? "Stop" : "Start") {
+                        if viewModel.isRunning {
+                            viewModel.stopProxy()
+                        } else {
+                            viewModel.startProxy()
+                        }
+                    }
+                }
 
             // Forward requests through remote proxy
             GroupBox("Forward requests through remote proxy") {
@@ -152,26 +167,7 @@ struct GeneralTab: View {
 
             Spacer()
 
-            // Service Status
-            HStack {
-                Text("Service Status:")
-                    .fontWeight(.medium)
-                Circle()
-                    .fill(viewModel.isRunning ? .green : .red)
-                    .frame(width: 8, height: 8)
-                Text(viewModel.isRunning ? "Running" : "Not Running")
-                    .foregroundColor(.secondary)
 
-                Spacer()
-
-                Button(viewModel.isRunning ? "Stop" : "Start") {
-                    if viewModel.isRunning {
-                        viewModel.stopProxy()
-                    } else {
-                        viewModel.startProxy()
-                    }
-                }
-            }
 
             if let error = viewModel.errorMessage {
                 Text(error)

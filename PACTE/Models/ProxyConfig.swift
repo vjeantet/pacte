@@ -22,7 +22,7 @@ enum PACSource: String, Codable {
 }
 
 struct ProxyConfig: Codable, Equatable {
-    var port: Int = 3128
+    var port: Int = 8079
     var pacSource: PACSource = .url
     var pacURL: String = ""
     var pacFilePath: String = ""
