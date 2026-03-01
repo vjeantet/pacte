@@ -16,27 +16,38 @@ struct GeneralTab: View {
         ScrollView {
             
             VStack(spacing: 16) {
-                HStack {
-                    Circle()
-                        .fill(viewModel.isRunning ? .green : .red)
-                        .frame(width: 8, height: 8)
-                    Text(viewModel.isRunning ? "Running" : "Not Running")
-                        .foregroundColor(.secondary)
+                VStack(spacing: 4) {
+                    HStack {
+                        Circle()
+                            .fill(viewModel.isRunning ? .green : .red)
+                            .frame(width: 8, height: 8)
+                            .frame(width: 14)
+                        Text(viewModel.isRunning ? "Running" : "Not Running")
+                            .foregroundColor(.secondary)
 
-                    Spacer()
+                        Spacer()
 
-                    Text("Port:")
-                    TextField("Port", value: $viewModel.config.port, formatter: plainNumber)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 54)
-                        .disabled(viewModel.isRunning)
+                        Text("Port:")
+                        TextField("Port", value: $viewModel.config.port, formatter: plainNumber)
+                            .textFieldStyle(.roundedBorder)
+                            .frame(width: 54)
+                            .disabled(viewModel.isRunning)
 
-                    Button(viewModel.isRunning ? "Stop" : "Start") {
-                        if viewModel.isRunning {
-                            viewModel.stopProxy()
-                        } else {
-                            viewModel.startProxy()
+                        Button(viewModel.isRunning ? "Stop" : "Start") {
+                            if viewModel.isRunning {
+                                viewModel.stopProxy()
+                            } else {
+                                viewModel.startProxy()
+                            }
                         }
+                    }
+                    HStack {
+                        Toggle("Autostart with session", isOn: $viewModel.config.autostart)
+                            .toggleStyle(.checkbox)
+                            .onChange(of: viewModel.config.autostart) { _ in
+                                viewModel.updateLoginItem()
+                            }
+                        Spacer()
                     }
                 }
 
@@ -170,17 +181,6 @@ struct GeneralTab: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 4)
                 }
-
-            HStack {
-                Text("Autostart:")
-                    .frame(width: labelWidth, alignment: .trailing)
-                Toggle("Start proxy service at login", isOn: $viewModel.config.autostart)
-                    .toggleStyle(.checkbox)
-                    .onChange(of: viewModel.config.autostart) { _ in
-                        viewModel.updateLoginItem()
-                    }
-                Spacer()
-            }
 
             Spacer()
 
